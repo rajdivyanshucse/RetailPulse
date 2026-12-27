@@ -1,0 +1,1940 @@
+{
+  "phase": "Phase 3 \u2014 Data Cleaning & Preprocessing",
+  "generated_at_utc": "2026-12-27T14:40:05+00:00",
+  "overall_status": "PASS",
+  "raw_dir": "C:\\projects\\RetailPulse\\RetailPulse\\data\\raw",
+  "processed_dir": "C:\\projects\\RetailPulse\\RetailPulse\\data\\processed",
+  "raw_immutability_verified": true,
+  "raw_sha256_checksums": {
+    "product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+    "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+    "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+    "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    "olist_geolocation_dataset.csv": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+    "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+    "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7"
+  },
+  "tables": {
+    "product_category_translation": {
+      "raw_filename": "product_category_name_translation.csv",
+      "clean_filename": "product_category_translation_clean.csv",
+      "rows_before": 71,
+      "rows_after": 71,
+      "rows_removed": 0,
+      "cols_before": 2,
+      "cols_after": 2,
+      "nulls_before": {
+        "product_category_name": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "product_category_name_english": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "nulls_after": {
+        "product_category_name": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "product_category_name_english": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "product_category_name": "str",
+        "product_category_name_english": "str"
+      },
+      "dtypes_after": {
+        "product_category_name": "category",
+        "product_category_name_english": "category"
+      },
+      "duplicates": {
+        "action": "preserved_all_rows",
+        "rows_before": 71,
+        "rows_after": 71,
+        "duplicates_before": 0,
+        "duplicates_after": 0,
+        "rows_removed": 0,
+        "removed_pct": 0.0
+      },
+      "missing_value_policies": [],
+      "transformations": [
+        "Cast categorical columns: ['product_category_name', 'product_category_name_english']",
+        "Preserved original Portuguese and English category mappings"
+      ],
+      "issues_preserved": [
+        "Unmatched product categories not invented: ['pc_gamer', 'portateis_cozinha_e_preparadores_de_alimentos']"
+      ],
+      "exclusion_reason": "No rows removed.",
+      "rule_metrics": {
+        "translation_pairs_count": 71,
+        "unmatched_product_categories": [
+          "pc_gamer",
+          "portateis_cozinha_e_preparadores_de_alimentos"
+        ]
+      },
+      "audit_repeated_keys": {}
+    },
+    "customers": {
+      "raw_filename": "olist_customers_dataset.csv",
+      "clean_filename": "customers_clean.csv",
+      "rows_before": 99441,
+      "rows_after": 99441,
+      "rows_removed": 0,
+      "cols_before": 5,
+      "cols_after": 5,
+      "nulls_before": {
+        "customer_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_unique_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_zip_code_prefix": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_city": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_state": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "nulls_after": {
+        "customer_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_unique_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_zip_code_prefix": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_city": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_state": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "customer_id": "str",
+        "customer_unique_id": "str",
+        "customer_zip_code_prefix": "str",
+        "customer_city": "str",
+        "customer_state": "str"
+      },
+      "dtypes_after": {
+        "customer_id": "string",
+        "customer_unique_id": "string",
+        "customer_zip_code_prefix": "string",
+        "customer_city": "string",
+        "customer_state": "category"
+      },
+      "duplicates": {
+        "action": "preserved_all_rows",
+        "rows_before": 99441,
+        "rows_after": 99441,
+        "duplicates_before": 0,
+        "duplicates_after": 0,
+        "rows_removed": 0,
+        "removed_pct": 0.0
+      },
+      "missing_value_policies": [],
+      "transformations": [
+        "Standardized IDs as trimmed strings: ['customer_id', 'customer_unique_id']",
+        "Preserved 5-char zero-padded ZIP strings: ['customer_zip_code_prefix']",
+        "Normalized city (trim/lower) and state (trim/upper)",
+        "Cast categorical columns: ['customer_state']"
+      ],
+      "issues_preserved": [
+        "Repeated customer_unique_id rows preserved for retention analysis"
+      ],
+      "exclusion_reason": "No rows removed.",
+      "rule_metrics": {
+        "zip_cleaning": {
+          "customer_zip_code_prefix": {
+            "dtype": "string",
+            "padded_count": 0,
+            "leading_zero_count": 23995,
+            "non_digit_count": 0,
+            "length_mismatch_count": 0
+          }
+        },
+        "text_normalization": {
+          "customer_city": {
+            "changed_values": 0,
+            "unique_after": 4119
+          },
+          "customer_state": {
+            "changed_values": 0,
+            "unique_after": 27
+          }
+        }
+      },
+      "audit_repeated_keys": {
+        "repeated_customer_unique_id": {
+          "label": "customer_unique_id",
+          "columns": [
+            "customer_unique_id"
+          ],
+          "total_rows": 99441,
+          "unique_keys": 96096,
+          "repeated_rows_preserved": 3345
+        }
+      }
+    },
+    "sellers": {
+      "raw_filename": "olist_sellers_dataset.csv",
+      "clean_filename": "sellers_clean.csv",
+      "rows_before": 3095,
+      "rows_after": 3095,
+      "rows_removed": 0,
+      "cols_before": 4,
+      "cols_after": 4,
+      "nulls_before": {
+        "seller_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "seller_zip_code_prefix": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "seller_city": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "seller_state": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "nulls_after": {
+        "seller_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "seller_zip_code_prefix": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "seller_city": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "seller_state": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "seller_id": "str",
+        "seller_zip_code_prefix": "str",
+        "seller_city": "str",
+        "seller_state": "str"
+      },
+      "dtypes_after": {
+        "seller_id": "string",
+        "seller_zip_code_prefix": "string",
+        "seller_city": "string",
+        "seller_state": "category"
+      },
+      "duplicates": {
+        "action": "preserved_all_rows",
+        "rows_before": 3095,
+        "rows_after": 3095,
+        "duplicates_before": 0,
+        "duplicates_after": 0,
+        "rows_removed": 0,
+        "removed_pct": 0.0
+      },
+      "missing_value_policies": [],
+      "transformations": [
+        "Standardized IDs as trimmed strings: ['seller_id']",
+        "Preserved 5-char zero-padded ZIP strings: ['seller_zip_code_prefix']",
+        "Normalized city (trim/lower) and state (trim/upper)",
+        "Cast categorical columns: ['seller_state']"
+      ],
+      "issues_preserved": [
+        "All seller rows and 5-char ZIP strings preserved"
+      ],
+      "exclusion_reason": "No rows removed.",
+      "rule_metrics": {
+        "zip_cleaning": {
+          "seller_zip_code_prefix": {
+            "dtype": "string",
+            "padded_count": 0,
+            "leading_zero_count": 1027,
+            "non_digit_count": 0,
+            "length_mismatch_count": 0
+          }
+        },
+        "text_normalization": {
+          "seller_city": {
+            "changed_values": 3,
+            "unique_after": 608
+          },
+          "seller_state": {
+            "changed_values": 0,
+            "unique_after": 23
+          }
+        }
+      },
+      "audit_repeated_keys": {}
+    },
+    "products": {
+      "raw_filename": "olist_products_dataset.csv",
+      "clean_filename": "products_clean.csv",
+      "rows_before": 32951,
+      "rows_after": 32951,
+      "rows_removed": 0,
+      "cols_before": 9,
+      "cols_after": 12,
+      "nulls_before": {
+        "product_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "product_category_name": {
+          "null_count": 610,
+          "null_pct": 1.8512
+        },
+        "product_name_lenght": {
+          "null_count": 610,
+          "null_pct": 1.8512
+        },
+        "product_description_lenght": {
+          "null_count": 610,
+          "null_pct": 1.8512
+        },
+        "product_photos_qty": {
+          "null_count": 610,
+          "null_pct": 1.8512
+        },
+        "product_weight_g": {
+          "null_count": 2,
+          "null_pct": 0.0061
+        },
+        "product_length_cm": {
+          "null_count": 2,
+          "null_pct": 0.0061
+        },
+        "product_height_cm": {
+          "null_count": 2,
+          "null_pct": 0.0061
+        },
+        "product_width_cm": {
+          "null_count": 2,
+          "null_pct": 0.0061
+        }
+      },
+      "nulls_after": {
+        "product_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "product_category_name": {
+          "null_count": 610,
+          "null_pct": 1.8512
+        },
+        "product_name_lenght": {
+          "null_count": 610,
+          "null_pct": 1.8512
+        },
+        "product_description_lenght": {
+          "null_count": 610,
+          "null_pct": 1.8512
+        },
+        "product_photos_qty": {
+          "null_count": 610,
+          "null_pct": 1.8512
+        },
+        "product_weight_g": {
+          "null_count": 2,
+          "null_pct": 0.0061
+        },
+        "product_length_cm": {
+          "null_count": 2,
+          "null_pct": 0.0061
+        },
+        "product_height_cm": {
+          "null_count": 2,
+          "null_pct": 0.0061
+        },
+        "product_width_cm": {
+          "null_count": 2,
+          "null_pct": 0.0061
+        },
+        "flag_category_missing": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_category_untranslated": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_weight_le_zero": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "product_id": "str",
+        "product_category_name": "str",
+        "product_name_lenght": "str",
+        "product_description_lenght": "str",
+        "product_photos_qty": "str",
+        "product_weight_g": "str",
+        "product_length_cm": "str",
+        "product_height_cm": "str",
+        "product_width_cm": "str"
+      },
+      "dtypes_after": {
+        "product_id": "string",
+        "product_category_name": "category",
+        "product_name_lenght": "Int64",
+        "product_description_lenght": "Int64",
+        "product_photos_qty": "Int64",
+        "product_weight_g": "Int64",
+        "product_length_cm": "Int64",
+        "product_height_cm": "Int64",
+        "product_width_cm": "Int64",
+        "flag_category_missing": "bool",
+        "flag_category_untranslated": "bool",
+        "flag_weight_le_zero": "bool"
+      },
+      "duplicates": {
+        "action": "preserved_all_rows",
+        "rows_before": 32951,
+        "rows_after": 32951,
+        "duplicates_before": 0,
+        "duplicates_after": 0,
+        "rows_removed": 0,
+        "removed_pct": 0.0
+      },
+      "missing_value_policies": [
+        {
+          "table": "products",
+          "column": "product_category_name",
+          "null_count": 610,
+          "null_pct": 1.8512,
+          "classification": "Catalog metadata gap (610 products)",
+          "expected": "Problematic for category rollups",
+          "strategy": "preserve_null_and_flag",
+          "rationale": "Preserve raw Portuguese values; add flag_category_missing without inventing categories."
+        },
+        {
+          "table": "products",
+          "column": "product_name_lenght",
+          "null_count": 610,
+          "null_pct": 1.8512,
+          "classification": "Catalog metadata gap (co-occurs with missing category)",
+          "expected": "Problematic",
+          "strategy": "preserve_null",
+          "rationale": "Do not impute text lengths; source column spelling preserved."
+        },
+        {
+          "table": "products",
+          "column": "product_description_lenght",
+          "null_count": 610,
+          "null_pct": 1.8512,
+          "classification": "Catalog metadata gap (co-occurs with missing category)",
+          "expected": "Problematic",
+          "strategy": "preserve_null",
+          "rationale": "Do not impute text lengths; source column spelling preserved."
+        },
+        {
+          "table": "products",
+          "column": "product_photos_qty",
+          "null_count": 610,
+          "null_pct": 1.8512,
+          "classification": "Catalog metadata gap (co-occurs with missing category)",
+          "expected": "Problematic",
+          "strategy": "preserve_null",
+          "rationale": "Do not assume zero photos when metadata block is absent."
+        },
+        {
+          "table": "products",
+          "column": "product_weight_g",
+          "null_count": 2,
+          "null_pct": 0.0061,
+          "classification": "Minor catalog metadata gap (2 products)",
+          "expected": "Problematic",
+          "strategy": "preserve_null",
+          "rationale": "Preserve nulls rather than guessing physical weight."
+        },
+        {
+          "table": "products",
+          "column": "product_length_cm",
+          "null_count": 2,
+          "null_pct": 0.0061,
+          "classification": "Minor catalog metadata gap (2 products)",
+          "expected": "Problematic",
+          "strategy": "preserve_null",
+          "rationale": "Preserve nulls rather than guessing physical dimensions."
+        },
+        {
+          "table": "products",
+          "column": "product_height_cm",
+          "null_count": 2,
+          "null_pct": 0.0061,
+          "classification": "Minor catalog metadata gap (2 products)",
+          "expected": "Problematic",
+          "strategy": "preserve_null",
+          "rationale": "Preserve nulls rather than guessing physical dimensions."
+        },
+        {
+          "table": "products",
+          "column": "product_width_cm",
+          "null_count": 2,
+          "null_pct": 0.0061,
+          "classification": "Minor catalog metadata gap (2 products)",
+          "expected": "Problematic",
+          "strategy": "preserve_null",
+          "rationale": "Preserve nulls rather than guessing physical dimensions."
+        }
+      ],
+      "transformations": [
+        "Standardized IDs as trimmed strings: ['product_id']",
+        "Cast categorical columns: ['product_category_name']",
+        "Standardized numeric dtypes (float64=[], Int64=['product_name_lenght', 'product_description_lenght', 'product_photos_qty', 'product_weight_g', 'product_length_cm', 'product_height_cm', 'product_width_cm'])",
+        "Added flag_category_missing, flag_category_untranslated, flag_weight_le_zero"
+      ],
+      "issues_preserved": [
+        "610 null categories and 13 untranslated products preserved",
+        "Source column spelling preserved: ['product_name_lenght', 'product_description_lenght']",
+        "4 zero-weight products preserved"
+      ],
+      "exclusion_reason": "No rows removed.",
+      "rule_metrics": {
+        "category_missing_count": 610,
+        "category_untranslated_count": 13,
+        "untranslated_category_names": [
+          "pc_gamer",
+          "portateis_cozinha_e_preparadores_de_alimentos"
+        ],
+        "weight_le_zero_count": 4,
+        "source_typo_columns_preserved": [
+          "product_name_lenght",
+          "product_description_lenght"
+        ]
+      },
+      "audit_repeated_keys": {}
+    },
+    "geolocation": {
+      "raw_filename": "olist_geolocation_dataset.csv",
+      "clean_filename": "geolocation_clean.csv",
+      "rows_before": 1000163,
+      "rows_after": 738332,
+      "rows_removed": 261831,
+      "cols_before": 5,
+      "cols_after": 7,
+      "nulls_before": {
+        "geolocation_zip_code_prefix": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_lat": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_lng": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_city": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_state": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "nulls_after": {
+        "geolocation_zip_code_prefix": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_lat": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_lng": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_city": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_state": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "geolocation_city_normalized": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_outside_brazil_bounds": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "geolocation_zip_code_prefix": "str",
+        "geolocation_lat": "str",
+        "geolocation_lng": "str",
+        "geolocation_city": "str",
+        "geolocation_state": "str"
+      },
+      "dtypes_after": {
+        "geolocation_zip_code_prefix": "string",
+        "geolocation_lat": "float64",
+        "geolocation_lng": "float64",
+        "geolocation_city": "string",
+        "geolocation_state": "category",
+        "geolocation_city_normalized": "string",
+        "flag_outside_brazil_bounds": "bool"
+      },
+      "duplicates": {
+        "action": "removed_exact_duplicates",
+        "rows_before": 1000163,
+        "rows_after": 738332,
+        "duplicates_before": 261831,
+        "duplicates_after": 0,
+        "rows_removed": 261831,
+        "removed_pct": 26.1788
+      },
+      "missing_value_policies": [],
+      "transformations": [
+        "Preserved 5-char zero-padded ZIP strings: ['geolocation_zip_code_prefix']",
+        "Normalized city (trim/lower) and state (trim/upper)",
+        "Added geolocation_city_normalized (ASCII-folded, original preserved)",
+        "Cast categorical columns: ['geolocation_state']",
+        "Standardized numeric dtypes (float64=['geolocation_lat', 'geolocation_lng'], Int64=[])",
+        "Removed 261,831 exact duplicate rows",
+        "Added flag_outside_brazil_bounds (no rows deleted)"
+      ],
+      "issues_preserved": [
+        "27 rows outside approx Brazil bounds preserved & flagged",
+        "Multiple coordinate rows per ZIP prefix preserved"
+      ],
+      "exclusion_reason": "Removed 261,831 exact duplicate rows across all 5 columns.",
+      "rule_metrics": {
+        "zip_cleaning": {
+          "geolocation_zip_code_prefix": {
+            "dtype": "string",
+            "padded_count": 0,
+            "leading_zero_count": 245733,
+            "non_digit_count": 0,
+            "length_mismatch_count": 0
+          }
+        },
+        "text_normalization": {
+          "geolocation_city": {
+            "changed_values": 12,
+            "unique_after": 8009
+          },
+          "geolocation_city_normalized": {
+            "derived_from": "geolocation_city",
+            "unique_ascii_folded": 5966
+          },
+          "geolocation_state": {
+            "changed_values": 0,
+            "unique_after": 27
+          }
+        },
+        "distinct_zip_prefixes": 19015,
+        "avg_rows_per_zip": 38.83,
+        "max_rows_per_zip": 779,
+        "lat_outside_brazil_bounds": 27,
+        "lng_outside_brazil_bounds": 23,
+        "rows_outside_brazil_bounds": 27,
+        "aggregation_strategy_documented": "For future ZIP-level joins (Phase 4+), filter to flag_outside_brazil_bounds == False, aggregate lat/lng using median per geolocation_zip_code_prefix (robust to residual outliers), and pick modal city/state on geolocation_city_normalized."
+      },
+      "audit_repeated_keys": {}
+    },
+    "orders": {
+      "raw_filename": "olist_orders_dataset.csv",
+      "clean_filename": "orders_clean.csv",
+      "rows_before": 99441,
+      "rows_after": 99441,
+      "rows_removed": 0,
+      "cols_before": 8,
+      "cols_after": 15,
+      "nulls_before": {
+        "order_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_status": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_purchase_timestamp": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_approved_at": {
+          "null_count": 160,
+          "null_pct": 0.1609
+        },
+        "order_delivered_carrier_date": {
+          "null_count": 1783,
+          "null_pct": 1.793
+        },
+        "order_delivered_customer_date": {
+          "null_count": 2965,
+          "null_pct": 2.9817
+        },
+        "order_estimated_delivery_date": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "nulls_after": {
+        "order_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "customer_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_status": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_purchase_timestamp": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_approved_at": {
+          "null_count": 160,
+          "null_pct": 0.1609
+        },
+        "order_delivered_carrier_date": {
+          "null_count": 1783,
+          "null_pct": 1.793
+        },
+        "order_delivered_customer_date": {
+          "null_count": 2965,
+          "null_pct": 2.9817
+        },
+        "order_estimated_delivery_date": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_approved_before_purchase": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_carrier_before_approved": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_carrier_before_purchase": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_delivered_before_carrier": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_delivered_before_purchase": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_has_chronology_issue": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_delivered_missing_timestamp": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "order_id": "str",
+        "customer_id": "str",
+        "order_status": "str",
+        "order_purchase_timestamp": "str",
+        "order_approved_at": "str",
+        "order_delivered_carrier_date": "str",
+        "order_delivered_customer_date": "str",
+        "order_estimated_delivery_date": "str"
+      },
+      "dtypes_after": {
+        "order_id": "string",
+        "customer_id": "string",
+        "order_status": "category",
+        "order_purchase_timestamp": "datetime64[us]",
+        "order_approved_at": "datetime64[us]",
+        "order_delivered_carrier_date": "datetime64[us]",
+        "order_delivered_customer_date": "datetime64[us]",
+        "order_estimated_delivery_date": "datetime64[us]",
+        "flag_approved_before_purchase": "bool",
+        "flag_carrier_before_approved": "bool",
+        "flag_carrier_before_purchase": "bool",
+        "flag_delivered_before_carrier": "bool",
+        "flag_delivered_before_purchase": "bool",
+        "flag_has_chronology_issue": "bool",
+        "flag_delivered_missing_timestamp": "boolean"
+      },
+      "duplicates": {
+        "action": "preserved_all_rows",
+        "rows_before": 99441,
+        "rows_after": 99441,
+        "duplicates_before": 0,
+        "duplicates_after": 0,
+        "rows_removed": 0,
+        "removed_pct": 0.0
+      },
+      "missing_value_policies": [
+        {
+          "table": "orders",
+          "column": "order_approved_at",
+          "null_count": 160,
+          "null_pct": 0.1609,
+          "classification": "Operational / status-dependent (mostly canceled/created, 14 delivered)",
+          "expected": "Partially expected",
+          "strategy": "preserve_null",
+          "rationale": "Do not fabricate approval timestamps."
+        },
+        {
+          "table": "orders",
+          "column": "order_delivered_carrier_date",
+          "null_count": 1783,
+          "null_pct": 1.793,
+          "classification": "Operational / status-dependent (2 delivered)",
+          "expected": "Partially expected",
+          "strategy": "preserve_null",
+          "rationale": "Do not fabricate carrier handoff timestamps."
+        },
+        {
+          "table": "orders",
+          "column": "order_delivered_customer_date",
+          "null_count": 2965,
+          "null_pct": 2.9817,
+          "classification": "Operational / status-dependent (8 delivered)",
+          "expected": "Partially expected",
+          "strategy": "preserve_null",
+          "rationale": "Do not fabricate customer delivery dates; SLA metrics filter explicitly."
+        }
+      ],
+      "transformations": [
+        "Standardized IDs as trimmed strings: ['order_id', 'customer_id']",
+        "Cast categorical columns: ['order_status']",
+        "Parsed timestamps (naive local, NaT preserved): ['order_purchase_timestamp', 'order_approved_at', 'order_delivered_carrier_date', 'order_delivered_customer_date', 'order_estimated_delivery_date']",
+        "Added chronological sequence & delivered-missing-timestamp flags"
+      ],
+      "issues_preserved": [
+        "1,382 orders with timestamp inversions preserved & flagged",
+        "23 delivered orders missing milestone timestamp(s)",
+        "All order statuses preserved (including canceled/unavailable)",
+        "Estimated delivery midnight timestamps preserved (99,441 rows)"
+      ],
+      "exclusion_reason": "No rows removed.",
+      "rule_metrics": {
+        "date_parsing": {
+          "order_purchase_timestamp": {
+            "dtype": "datetime64[us]",
+            "null_before": 0,
+            "null_after": 0,
+            "unparseable_coerced_to_nat": 0,
+            "min_timestamp": "2016-09-04 21:15:19",
+            "max_timestamp": "2018-10-17 17:30:18"
+          },
+          "order_approved_at": {
+            "dtype": "datetime64[us]",
+            "null_before": 160,
+            "null_after": 160,
+            "unparseable_coerced_to_nat": 0,
+            "min_timestamp": "2016-09-15 12:16:38",
+            "max_timestamp": "2018-09-03 17:40:06"
+          },
+          "order_delivered_carrier_date": {
+            "dtype": "datetime64[us]",
+            "null_before": 1783,
+            "null_after": 1783,
+            "unparseable_coerced_to_nat": 0,
+            "min_timestamp": "2016-10-08 10:34:01",
+            "max_timestamp": "2018-09-11 19:48:28"
+          },
+          "order_delivered_customer_date": {
+            "dtype": "datetime64[us]",
+            "null_before": 2965,
+            "null_after": 2965,
+            "unparseable_coerced_to_nat": 0,
+            "min_timestamp": "2016-10-11 13:46:32",
+            "max_timestamp": "2018-10-17 13:22:46"
+          },
+          "order_estimated_delivery_date": {
+            "dtype": "datetime64[us]",
+            "null_before": 0,
+            "null_after": 0,
+            "unparseable_coerced_to_nat": 0,
+            "min_timestamp": "2016-09-30 00:00:00",
+            "max_timestamp": "2018-11-12 00:00:00"
+          }
+        },
+        "approved_before_purchase": 0,
+        "carrier_before_approved": 1359,
+        "carrier_before_purchase": 166,
+        "delivered_before_carrier": 23,
+        "delivered_before_purchase": 0,
+        "orders_with_any_chronology_issue": 1382,
+        "delivered_missing_any_timestamp": 23,
+        "estimated_delivery_at_midnight_count": 99441
+      },
+      "audit_repeated_keys": {}
+    },
+    "order_items": {
+      "raw_filename": "olist_order_items_dataset.csv",
+      "clean_filename": "order_items_clean.csv",
+      "rows_before": 112650,
+      "rows_after": 112650,
+      "rows_removed": 0,
+      "cols_before": 7,
+      "cols_after": 10,
+      "nulls_before": {
+        "order_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_item_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "product_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "seller_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "shipping_limit_date": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "price": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "freight_value": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "nulls_after": {
+        "order_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_item_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "product_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "seller_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "shipping_limit_date": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "price": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "freight_value": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_price_le_zero": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_freight_negative": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_freight_zero": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "order_id": "str",
+        "order_item_id": "str",
+        "product_id": "str",
+        "seller_id": "str",
+        "shipping_limit_date": "str",
+        "price": "str",
+        "freight_value": "str"
+      },
+      "dtypes_after": {
+        "order_id": "string",
+        "order_item_id": "string",
+        "product_id": "string",
+        "seller_id": "string",
+        "shipping_limit_date": "datetime64[us]",
+        "price": "float64",
+        "freight_value": "float64",
+        "flag_price_le_zero": "bool",
+        "flag_freight_negative": "bool",
+        "flag_freight_zero": "bool"
+      },
+      "duplicates": {
+        "action": "preserved_all_rows",
+        "rows_before": 112650,
+        "rows_after": 112650,
+        "duplicates_before": 0,
+        "duplicates_after": 0,
+        "rows_removed": 0,
+        "removed_pct": 0.0
+      },
+      "missing_value_policies": [],
+      "transformations": [
+        "Standardized IDs as trimmed strings: ['order_id', 'order_item_id', 'product_id', 'seller_id']",
+        "Parsed timestamps (naive local, NaT preserved): ['shipping_limit_date']",
+        "Standardized numeric dtypes (float64=['price', 'freight_value'], Int64=[])",
+        "Added price/freight anomaly flags (freight kept separate from price)"
+      ],
+      "issues_preserved": [
+        "383 rows with freight_value == 0 preserved & flagged",
+        "Multiple line items per order preserved"
+      ],
+      "exclusion_reason": "No rows removed.",
+      "rule_metrics": {
+        "date_parsing": {
+          "shipping_limit_date": {
+            "dtype": "datetime64[us]",
+            "null_before": 0,
+            "null_after": 0,
+            "unparseable_coerced_to_nat": 0,
+            "min_timestamp": "2016-09-19 00:15:34",
+            "max_timestamp": "2020-04-09 22:35:08"
+          }
+        },
+        "price_le_zero": 0,
+        "freight_negative": 0,
+        "freight_zero": 383,
+        "total_price_brl": 13591643.7,
+        "total_freight_brl": 2251909.54
+      },
+      "audit_repeated_keys": {
+        "repeated_order_id": {
+          "label": "order_id",
+          "columns": [
+            "order_id"
+          ],
+          "total_rows": 112650,
+          "unique_keys": 98666,
+          "repeated_rows_preserved": 13984
+        }
+      }
+    },
+    "order_payments": {
+      "raw_filename": "olist_order_payments_dataset.csv",
+      "clean_filename": "order_payments_clean.csv",
+      "rows_before": 103886,
+      "rows_after": 103886,
+      "rows_removed": 0,
+      "cols_before": 5,
+      "cols_after": 9,
+      "nulls_before": {
+        "order_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "payment_sequential": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "payment_type": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "payment_installments": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "payment_value": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "nulls_after": {
+        "order_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "payment_sequential": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "payment_type": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "payment_installments": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "payment_value": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_payment_value_le_zero": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_installments_zero": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_payment_type_not_defined": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_high_installments": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "order_id": "str",
+        "payment_sequential": "str",
+        "payment_type": "str",
+        "payment_installments": "str",
+        "payment_value": "str"
+      },
+      "dtypes_after": {
+        "order_id": "string",
+        "payment_sequential": "Int64",
+        "payment_type": "category",
+        "payment_installments": "Int64",
+        "payment_value": "float64",
+        "flag_payment_value_le_zero": "bool",
+        "flag_installments_zero": "bool",
+        "flag_payment_type_not_defined": "bool",
+        "flag_high_installments": "bool"
+      },
+      "duplicates": {
+        "action": "preserved_all_rows",
+        "rows_before": 103886,
+        "rows_after": 103886,
+        "duplicates_before": 0,
+        "duplicates_after": 0,
+        "rows_removed": 0,
+        "removed_pct": 0.0
+      },
+      "missing_value_policies": [],
+      "transformations": [
+        "Standardized IDs as trimmed strings: ['order_id']",
+        "Cast categorical columns: ['payment_type']",
+        "Standardized numeric dtypes (float64=['payment_value'], Int64=['payment_sequential', 'payment_installments'])",
+        "Added payment anomaly flags (split payments preserved)"
+      ],
+      "issues_preserved": [
+        "payment_value==0: 9, installments==0: 2, not_defined: 3",
+        "Multiple payment records per order preserved"
+      ],
+      "exclusion_reason": "No rows removed.",
+      "rule_metrics": {
+        "payment_value_le_zero": 9,
+        "payment_installments_zero": 2,
+        "payment_type_not_defined": 3,
+        "high_installments_gt_12": 185,
+        "total_payment_value_brl": 16008872.12
+      },
+      "audit_repeated_keys": {
+        "repeated_order_id": {
+          "label": "order_id",
+          "columns": [
+            "order_id"
+          ],
+          "total_rows": 103886,
+          "unique_keys": 99440,
+          "repeated_rows_preserved": 4446
+        }
+      }
+    },
+    "order_reviews": {
+      "raw_filename": "olist_order_reviews_dataset.csv",
+      "clean_filename": "order_reviews_clean.csv",
+      "rows_before": 99224,
+      "rows_after": 99224,
+      "rows_removed": 0,
+      "cols_before": 7,
+      "cols_after": 11,
+      "nulls_before": {
+        "review_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "review_score": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "review_comment_title": {
+          "null_count": 87656,
+          "null_pct": 88.3415
+        },
+        "review_comment_message": {
+          "null_count": 58247,
+          "null_pct": 58.7025
+        },
+        "review_creation_date": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "review_answer_timestamp": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "nulls_after": {
+        "review_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "order_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "review_score": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "review_comment_title": {
+          "null_count": 87656,
+          "null_pct": 88.3415
+        },
+        "review_comment_message": {
+          "null_count": 58247,
+          "null_pct": 58.7025
+        },
+        "review_creation_date": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "review_answer_timestamp": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_answer_before_creation": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_invalid_review_score": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_has_comment_title": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "flag_has_comment_message": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "dtypes_before": {
+        "review_id": "str",
+        "order_id": "str",
+        "review_score": "str",
+        "review_comment_title": "str",
+        "review_comment_message": "str",
+        "review_creation_date": "str",
+        "review_answer_timestamp": "str"
+      },
+      "dtypes_after": {
+        "review_id": "string",
+        "order_id": "string",
+        "review_score": "Int64",
+        "review_comment_title": "str",
+        "review_comment_message": "str",
+        "review_creation_date": "datetime64[us]",
+        "review_answer_timestamp": "datetime64[us]",
+        "flag_answer_before_creation": "bool",
+        "flag_invalid_review_score": "bool",
+        "flag_has_comment_title": "boolean",
+        "flag_has_comment_message": "boolean"
+      },
+      "duplicates": {
+        "action": "preserved_all_rows",
+        "rows_before": 99224,
+        "rows_after": 99224,
+        "duplicates_before": 0,
+        "duplicates_after": 0,
+        "rows_removed": 0,
+        "removed_pct": 0.0
+      },
+      "missing_value_policies": [
+        {
+          "table": "order_reviews",
+          "column": "review_comment_title",
+          "null_count": 87656,
+          "null_pct": 88.3415,
+          "classification": "Optional free-text user input (88.34% null)",
+          "expected": "Expected",
+          "strategy": "preserve_null_and_flag",
+          "rationale": "Reviews remain valid without comments; add flag_has_comment_title."
+        },
+        {
+          "table": "order_reviews",
+          "column": "review_comment_message",
+          "null_count": 58247,
+          "null_pct": 58.7025,
+          "classification": "Optional free-text user input (58.70% null)",
+          "expected": "Expected",
+          "strategy": "preserve_null_and_flag",
+          "rationale": "Reviews remain valid without comments; add flag_has_comment_message."
+        }
+      ],
+      "transformations": [
+        "Standardized IDs as trimmed strings: ['review_id', 'order_id']",
+        "Parsed timestamps (naive local, NaT preserved): ['review_creation_date', 'review_answer_timestamp']",
+        "Standardized numeric dtypes (float64=[], Int64=['review_score'])",
+        "Added review comment presence, score validity, and chronology flags"
+      ],
+      "issues_preserved": [
+        "Duplicate review_id rows (814) and multi-review orders (551) preserved under composite key (review_id, order_id)",
+        "Null review titles/messages preserved"
+      ],
+      "exclusion_reason": "No rows removed.",
+      "rule_metrics": {
+        "date_parsing": {
+          "review_creation_date": {
+            "dtype": "datetime64[us]",
+            "null_before": 0,
+            "null_after": 0,
+            "unparseable_coerced_to_nat": 0,
+            "min_timestamp": "2016-10-02 00:00:00",
+            "max_timestamp": "2018-08-31 00:00:00"
+          },
+          "review_answer_timestamp": {
+            "dtype": "datetime64[us]",
+            "null_before": 0,
+            "null_after": 0,
+            "unparseable_coerced_to_nat": 0,
+            "min_timestamp": "2016-10-07 18:32:28",
+            "max_timestamp": "2018-10-29 12:27:35"
+          }
+        },
+        "answer_before_creation": 0,
+        "invalid_review_score_count": 0,
+        "missing_review_score_count": 0,
+        "missing_comment_title_count": 87656,
+        "missing_comment_message_count": 58247,
+        "has_comment_title_count": 11566,
+        "has_comment_message_count": 40950
+      },
+      "audit_repeated_keys": {
+        "repeated_review_ids": 814,
+        "repeated_order_ids": 551
+      }
+    }
+  },
+  "validation_checks": [
+    {
+      "check": "product_category_translation.zero_unexpected_row_loss",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=71, clean=71, removed=0"
+    },
+    {
+      "check": "product_category_translation.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "product_category_translation.primary_key_unique",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "pk=['product_category_name'], null_keys=0, dup_keys=0"
+    },
+    {
+      "check": "customers.zero_unexpected_row_loss",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=99,441, clean=99,441, removed=0"
+    },
+    {
+      "check": "customers.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "customers.primary_key_unique",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "pk=['customer_id'], null_keys=0, dup_keys=0"
+    },
+    {
+      "check": "customers.customer_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "customers.customer_unique_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "customers.customer_zip_code_prefix_format_5_digits",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "bad_len=0, bad_digit=0, leading_zeros=23,995"
+    },
+    {
+      "check": "sellers.zero_unexpected_row_loss",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=3,095, clean=3,095, removed=0"
+    },
+    {
+      "check": "sellers.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "sellers.primary_key_unique",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "pk=['seller_id'], null_keys=0, dup_keys=0"
+    },
+    {
+      "check": "sellers.seller_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "sellers.seller_zip_code_prefix_format_5_digits",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "bad_len=0, bad_digit=0, leading_zeros=1,027"
+    },
+    {
+      "check": "products.zero_unexpected_row_loss",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=32,951, clean=32,951, removed=0"
+    },
+    {
+      "check": "products.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "products.primary_key_unique",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "pk=['product_id'], null_keys=0, dup_keys=0"
+    },
+    {
+      "check": "products.product_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "geolocation.row_loss_matches_exact_dups",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=1,000,163, clean=738,332, removed=261,831, expected_dups=261,831"
+    },
+    {
+      "check": "geolocation.zero_exact_duplicates_after",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "remaining_exact_duplicates=0"
+    },
+    {
+      "check": "geolocation.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "geolocation.geolocation_zip_code_prefix_format_5_digits",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "bad_len=0, bad_digit=0, leading_zeros=158,832"
+    },
+    {
+      "check": "orders.zero_unexpected_row_loss",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=99,441, clean=99,441, removed=0"
+    },
+    {
+      "check": "orders.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "orders.primary_key_unique",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "pk=['order_id'], null_keys=0, dup_keys=0"
+    },
+    {
+      "check": "orders.order_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "orders.customer_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "order_items.zero_unexpected_row_loss",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=112,650, clean=112,650, removed=0"
+    },
+    {
+      "check": "order_items.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "order_items.primary_key_unique",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "pk=['order_id', 'order_item_id'], null_keys=0, dup_keys=0"
+    },
+    {
+      "check": "order_items.order_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "order_items.order_item_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "order_items.product_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "order_items.seller_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "order_payments.zero_unexpected_row_loss",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=103,886, clean=103,886, removed=0"
+    },
+    {
+      "check": "order_payments.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "order_payments.primary_key_unique",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "pk=['order_id', 'payment_sequential'], null_keys=0, dup_keys=0"
+    },
+    {
+      "check": "order_payments.order_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "order_reviews.zero_unexpected_row_loss",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "raw=99,224, clean=99,224, removed=0"
+    },
+    {
+      "check": "order_reviews.original_columns_preserved",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "missing_original_cols=[]"
+    },
+    {
+      "check": "order_reviews.primary_key_unique",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "pk=['review_id', 'order_id'], null_keys=0, dup_keys=0"
+    },
+    {
+      "check": "order_reviews.review_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "order_reviews.order_id_is_string",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "dtype=string"
+    },
+    {
+      "check": "orders.expected_order_statuses",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "unexpected=[]"
+    },
+    {
+      "check": "orders.chronology_inversions_flagged",
+      "status": "WARN",
+      "passed": false,
+      "severity": "warning",
+      "detail": "flagged_chronology_inversions=1,382 (preserved and flagged)"
+    },
+    {
+      "check": "order_items.no_negative_price_or_freight",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "price<=0: 0, freight<0: 0"
+    },
+    {
+      "check": "order_payments.expected_payment_types",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "unexpected=[]"
+    },
+    {
+      "check": "order_payments.no_negative_payment_value",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "payment_value<0: 0, ==0: 9 (preserved)"
+    },
+    {
+      "check": "order_reviews.valid_review_scores_1_to_5",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "invalid_scores=0"
+    },
+    {
+      "check": "fk.orders.customer_id -> customers.customer_id",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "match_rate=100.00%, orphans=0, cardinality=1:1"
+    },
+    {
+      "check": "fk.order_items.order_id -> orders.order_id",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "match_rate=100.00%, orphans=0, cardinality=N:1 (parent 1:N child)"
+    },
+    {
+      "check": "fk.order_items.product_id -> products.product_id",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "match_rate=100.00%, orphans=0, cardinality=N:1 (parent 1:N child)"
+    },
+    {
+      "check": "fk.order_items.seller_id -> sellers.seller_id",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "match_rate=100.00%, orphans=0, cardinality=N:1 (parent 1:N child)"
+    },
+    {
+      "check": "fk.order_payments.order_id -> orders.order_id",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "match_rate=100.00%, orphans=0, cardinality=N:1 (parent 1:N child)"
+    },
+    {
+      "check": "fk.order_reviews.order_id -> orders.order_id",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "match_rate=100.00%, orphans=0, cardinality=N:1 (parent 1:N child)"
+    },
+    {
+      "check": "fk.products.product_category_name -> product_category_translation",
+      "status": "WARN",
+      "passed": true,
+      "severity": "warning",
+      "detail": "untranslated_categories=2 (13 product rows; preserved without inventing translations)"
+    },
+    {
+      "check": "csv_roundtrip.customers.customer_zip_code_prefix_leading_zeros",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "leading_zero_rows=23,995, len_not_5=0"
+    },
+    {
+      "check": "csv_roundtrip.sellers.seller_zip_code_prefix_leading_zeros",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "leading_zero_rows=1,027, len_not_5=0"
+    },
+    {
+      "check": "csv_roundtrip.geolocation.geolocation_zip_code_prefix_leading_zeros",
+      "status": "PASS",
+      "passed": true,
+      "severity": "error",
+      "detail": "leading_zero_rows=158,832, len_not_5=0"
+    }
+  ],
+  "foreign_key_results": [
+    {
+      "relationship": "orders.customer_id -> customers.customer_id",
+      "child_total_rows": 99441,
+      "child_null_keys": 0,
+      "child_distinct_keys": 99441,
+      "parent_total_rows": 99441,
+      "parent_null_keys": 0,
+      "parent_distinct_keys": 99441,
+      "matched_distinct_keys": 99441,
+      "orphan_distinct_keys": 0,
+      "orphan_child_rows": 0,
+      "parent_keys_without_child": 0,
+      "match_rate_pct": 100.0,
+      "child_is_unique": true,
+      "parent_is_unique": true,
+      "cardinality": "1:1",
+      "max_child_rows_per_key": 1,
+      "avg_child_rows_per_matched_key": 1.0,
+      "sample_orphan_keys": []
+    },
+    {
+      "relationship": "order_items.order_id -> orders.order_id",
+      "child_total_rows": 112650,
+      "child_null_keys": 0,
+      "child_distinct_keys": 98666,
+      "parent_total_rows": 99441,
+      "parent_null_keys": 0,
+      "parent_distinct_keys": 99441,
+      "matched_distinct_keys": 98666,
+      "orphan_distinct_keys": 0,
+      "orphan_child_rows": 0,
+      "parent_keys_without_child": 775,
+      "match_rate_pct": 100.0,
+      "child_is_unique": false,
+      "parent_is_unique": true,
+      "cardinality": "N:1 (parent 1:N child)",
+      "max_child_rows_per_key": 21,
+      "avg_child_rows_per_matched_key": 1.1417,
+      "sample_orphan_keys": []
+    },
+    {
+      "relationship": "order_items.product_id -> products.product_id",
+      "child_total_rows": 112650,
+      "child_null_keys": 0,
+      "child_distinct_keys": 32951,
+      "parent_total_rows": 32951,
+      "parent_null_keys": 0,
+      "parent_distinct_keys": 32951,
+      "matched_distinct_keys": 32951,
+      "orphan_distinct_keys": 0,
+      "orphan_child_rows": 0,
+      "parent_keys_without_child": 0,
+      "match_rate_pct": 100.0,
+      "child_is_unique": false,
+      "parent_is_unique": true,
+      "cardinality": "N:1 (parent 1:N child)",
+      "max_child_rows_per_key": 527,
+      "avg_child_rows_per_matched_key": 3.4187,
+      "sample_orphan_keys": []
+    },
+    {
+      "relationship": "order_items.seller_id -> sellers.seller_id",
+      "child_total_rows": 112650,
+      "child_null_keys": 0,
+      "child_distinct_keys": 3095,
+      "parent_total_rows": 3095,
+      "parent_null_keys": 0,
+      "parent_distinct_keys": 3095,
+      "matched_distinct_keys": 3095,
+      "orphan_distinct_keys": 0,
+      "orphan_child_rows": 0,
+      "parent_keys_without_child": 0,
+      "match_rate_pct": 100.0,
+      "child_is_unique": false,
+      "parent_is_unique": true,
+      "cardinality": "N:1 (parent 1:N child)",
+      "max_child_rows_per_key": 2033,
+      "avg_child_rows_per_matched_key": 36.3974,
+      "sample_orphan_keys": []
+    },
+    {
+      "relationship": "order_payments.order_id -> orders.order_id",
+      "child_total_rows": 103886,
+      "child_null_keys": 0,
+      "child_distinct_keys": 99440,
+      "parent_total_rows": 99441,
+      "parent_null_keys": 0,
+      "parent_distinct_keys": 99441,
+      "matched_distinct_keys": 99440,
+      "orphan_distinct_keys": 0,
+      "orphan_child_rows": 0,
+      "parent_keys_without_child": 1,
+      "match_rate_pct": 100.0,
+      "child_is_unique": false,
+      "parent_is_unique": true,
+      "cardinality": "N:1 (parent 1:N child)",
+      "max_child_rows_per_key": 29,
+      "avg_child_rows_per_matched_key": 1.0447,
+      "sample_orphan_keys": []
+    },
+    {
+      "relationship": "order_reviews.order_id -> orders.order_id",
+      "child_total_rows": 99224,
+      "child_null_keys": 0,
+      "child_distinct_keys": 98673,
+      "parent_total_rows": 99441,
+      "parent_null_keys": 0,
+      "parent_distinct_keys": 99441,
+      "matched_distinct_keys": 98673,
+      "orphan_distinct_keys": 0,
+      "orphan_child_rows": 0,
+      "parent_keys_without_child": 768,
+      "match_rate_pct": 100.0,
+      "child_is_unique": false,
+      "parent_is_unique": true,
+      "cardinality": "N:1 (parent 1:N child)",
+      "max_child_rows_per_key": 3,
+      "avg_child_rows_per_matched_key": 1.0056,
+      "sample_orphan_keys": []
+    },
+    {
+      "relationship": "products.product_category_name -> product_category_translation.product_category_name",
+      "child_total_rows": 32951,
+      "child_null_keys": 610,
+      "child_distinct_keys": 73,
+      "parent_total_rows": 71,
+      "parent_null_keys": 0,
+      "parent_distinct_keys": 71,
+      "matched_distinct_keys": 71,
+      "orphan_distinct_keys": 2,
+      "orphan_child_rows": 13,
+      "parent_keys_without_child": 0,
+      "match_rate_pct": 99.9598,
+      "child_is_unique": false,
+      "parent_is_unique": true,
+      "cardinality": "N:1 (parent 1:N child)",
+      "max_child_rows_per_key": 3029,
+      "avg_child_rows_per_matched_key": 443.0274,
+      "sample_orphan_keys": [
+        "pc_gamer",
+        "portateis_cozinha_e_preparadores_de_alimentos"
+      ]
+    }
+  ],
+  "relationship_preservation": {
+    "customers_unique_customer_id": 99441,
+    "customers_unique_customer_unique_id": 96096,
+    "repeated_customer_unique_id_rows": 3345,
+    "orders_with_multiple_items": 9803,
+    "orders_with_multiple_payments": 2961,
+    "orders_with_multiple_reviews": 547,
+    "orders_total": 99441
+  }
+}

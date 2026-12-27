@@ -1,6 +1,6 @@
 # RetailPulse AI — End-to-End Retail Sales & Customer Intelligence Platform
 
-> **Project Status:** Phase 1 Complete (Foundation & Architecture) — Dataset **not yet downloaded**; ETL pipelines, SQL scripts, and dashboards have **not yet been implemented**.
+> **Project Status:** Phases 1–3 Complete (Foundation, Data Acquisition & Profiling, Data Cleaning & Preprocessing) — PostgreSQL integration, SQL analytics, Excel reporting, and Power BI dashboards have **not yet been implemented**.
 
 RetailPulse AI is a portfolio-grade, end-to-end **data analytics and business intelligence** platform built around the real-world [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 
@@ -119,9 +119,9 @@ RetailPulse/
 
 - **Dataset:** Brazilian E-Commerce Public Dataset by Olist
 - **URL:** https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
-- **Status:** **Not yet downloaded.** Scheduled for acquisition and profiling in Phase 2.
+- **Status:** **Acquired and profiled (Phase 2); cleaned copies generated (Phase 3).** All raw (`data/raw/`) and cleaned (`data/processed/`) CSVs are excluded from Git.
 
-No fabricated data, row counts, or analytical findings are included in this repository.
+No fabricated data or synthetic statistics are included in this repository. All reported counts come directly from the verified Kaggle Olist CSV files.
 
 ---
 
@@ -153,9 +153,14 @@ No fabricated data, row counts, or analytical findings are included in this repo
    ```
    Edit `.env` locally with your PostgreSQL settings when PostgreSQL is ready. Never commit `.env`.
 
-5. **Run baseline repository validation**
+5. **Run baseline validation & cleaning tests**
    ```powershell
-   python -m unittest discover -s tests -v
+   .\.venv\Scripts\python.exe -m pytest -v
+   ```
+
+6. **Run the Phase 3 data cleaning & preprocessing pipeline** *(requires raw Olist CSVs in `data/raw/`)*
+   ```powershell
+   .\.venv\Scripts\python.exe -m src.cleaning.run_cleaning
    ```
 
 ---
@@ -165,8 +170,8 @@ No fabricated data, row counts, or analytical findings are included in this repo
 | Phase | Title | Status |
 | --- | --- | --- |
 | Phase 1 | Project Foundation & Architecture | **Completed** |
-| Phase 2 | Data Acquisition & Initial Profiling | Not Started |
-| Phase 3 | Data Quality Assessment & Cleaning Strategy | Not Started |
+| Phase 2 | Data Acquisition & Initial Profiling | **Completed** |
+| Phase 3 | Data Cleaning & Preprocessing | **Completed** |
 | Phase 4 | Python ETL Pipeline & Validation | Not Started |
 | Phase 5 | PostgreSQL Database Implementation & Loading | Not Started |
 | Phase 6 | SQL Analytics & KPI Views | Not Started |
@@ -179,7 +184,10 @@ No fabricated data, row counts, or analytical findings are included in this repo
 
 ## Current Implementation Status
 
-- **Completed:** Repository architecture, `.gitignore`, `.env.example`, `requirements.txt`, core documentation (`docs/`), `data/README.md`, `powerbi/README.md`, `README.md`, `PROJECT_STATUS.md`, and baseline structure validation tests.
-- **Not Yet Started:** Dataset download, data profiling, ETL implementation, PostgreSQL setup/loading, SQL views, EDA notebooks, Excel exports, and Power BI dashboards.
+- **Completed:**
+  - **Phase 1:** Repository architecture, `.gitignore`, `.env.example`, `requirements.txt`, core documentation (`docs/`), and structure tests.
+  - **Phase 2:** Official Olist dataset acquired (`9` CSVs, `1,550,922` rows), SHA-256 manifest, profiling modules, `notebooks/01_dataset_profiling.ipynb`, `5` profiling charts, and quality/dictionary reports.
+  - **Phase 3:** Modular cleaning/validation pipeline (`src/config/cleaning_config.py`, `src/cleaning/*`, `src/validation/*`), `9` validated `*_clean.csv` files in `data/processed/`, `reports/cleaning_audit_report.md`, `reports/cleaning_decisions.md`, `reports/cleaning_audit.json`, `docs/DATA_CLEANING_STRATEGY.md`, and `24/24` passing tests.
+- **Not Yet Started:** PostgreSQL setup/loading, SQL analytical views, exploratory deep-dive notebooks, Excel exports, and Power BI dashboards.
 
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the detailed checklist.
