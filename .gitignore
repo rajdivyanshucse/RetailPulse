@@ -1,0 +1,86 @@
+# =============================================================================
+# RetailPulse AI — .gitignore
+# Keeps secrets, virtual environments, caches, logs, and datasets out of Git.
+# =============================================================================
+
+# --- Python Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+
+# --- Python Bytecode & Packaging ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# --- Jupyter Notebook Checkpoints & Runtime ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+*.ipynb_checkpoints
+
+# --- Environment Variables & Secrets ---
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# --- Logs ---
+logs/*
+!logs/.gitkeep
+*.log
+
+# --- Datasets (Raw & Processed) ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+!data/README.md
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.xlsx
+*.xls
+*.xlsm
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# --- Generated Caches & Test Artifacts ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# --- Temporary & Editor / OS Files ---
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

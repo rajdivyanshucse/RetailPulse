@@ -1,0 +1,28 @@
+# RetailPulse AI — Python Dependencies
+# Phase 1 baseline: compatible with Python 3.x (verified syntax only; not yet installed/locked)
+# No React/Node/MERN or unnecessary ML/web dependencies included.
+
+# Core Data Manipulation & Numerical Computing
+pandas>=2.2.0,<4.0.0
+numpy>=2.0.0,<3.0.0
+
+# Data Visualization (EDA & Reporting Figures)
+matplotlib>=3.9.0,<4.0.0
+seaborn>=0.13.0,<1.0.0
+
+# Interactive Exploration
+jupyter>=1.0.0,<2.0.0
+ipykernel>=6.29.0,<8.0.0
+
+# PostgreSQL Connectivity & ORM/SQL Execution
+SQLAlchemy>=2.0.30,<3.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+
+# Microsoft Excel Read/Write Interoperability
+openpyxl>=3.1.5,<4.0.0
+
+# Environment Configuration
+python-dotenv>=1.0.1,<2.0.0
+
+# Automated Testing & Validation
+pytest>=8.0.0,<10.0.0
