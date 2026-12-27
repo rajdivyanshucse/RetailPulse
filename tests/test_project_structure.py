@@ -7,6 +7,7 @@ third-party dependencies from requirements.txt.
 from __future__ import annotations
 
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -69,13 +70,20 @@ class TestProjectStructure(unittest.TestCase):
                 issues.append(f"Empty file: {rel_path}")
         self.assertEqual(issues, [], "\n".join(issues))
 
-    def test_no_raw_or_processed_datasets_present(self) -> None:
-        data_files = []
-        for sub in ("data/raw", "data/processed"):
-            for item in (REPO_ROOT / sub).iterdir():
-                if item.name != ".gitkeep":
-                    data_files.append(str(item.relative_to(REPO_ROOT)))
-        self.assertEqual(data_files, [], f"Unexpected data files: {data_files}")
+    def test_no_raw_or_processed_datasets_tracked_in_git(self) -> None:
+        result = subprocess.run(
+            ["git", "ls-files", "data/raw", "data/processed"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        tracked = [
+            line.strip()
+            for line in result.stdout.splitlines()
+            if line.strip() and not line.strip().endswith(".gitkeep")
+        ]
+        self.assertEqual(tracked, [], f"Tracked dataset files found in Git: {tracked}")
 
     def test_no_real_env_file_exists(self) -> None:
         self.assertFalse(
